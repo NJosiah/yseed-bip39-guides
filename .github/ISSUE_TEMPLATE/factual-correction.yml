@@ -1,0 +1,37 @@
+name: Factual correction
+description: Report a sentence that is wrong, imprecise, or out of date.
+title: "[Correction] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never paste a real seed phrase, private key, or wallet credential. A published test vector or a freshly generated test phrase is enough.
+  - type: input
+    id: location
+    attributes:
+      label: File and section
+      description: Which guide, and which sentence or section.
+      placeholder: bip39-checksum-and-wordlist.md, section "The 2048-word list"
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current text
+      description: Quote the sentence that is wrong or imprecise.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: What the text says, what is correct, and why it matters.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Supporting source
+      description: A public link or a reproducible command that supports the correction.
+    validations:
+      required: true

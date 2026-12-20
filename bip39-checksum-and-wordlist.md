@@ -67,7 +67,7 @@ Read the words at those indexes in [english.txt](https://github.com/bitcoin/bips
 
 Eleven bits encode 2048 values (2^11), which is why the list holds exactly 2048 words and why indexes run from 0 to 2047. The ends of the range are easy to remember: `abandon` sits at index 0, `zoo` at index 2047.
 
-The English list is built for unambiguous entry. Words are sorted, and the first four letters identify each word uniquely, which is what makes four-letter autocomplete in wallets possible. The spec asks for UTF-8 with NFKD normalization, so an accent or a compatibility character does not change which word is meant.
+The English list is built for unambiguous entry. Words are sorted, and the first four letters identify each word uniquely, which is what makes four-letter autocomplete in wallets possible. The spec asks for UTF-8 with NFKD normalization, which canonicalizes the input instead of forgiving it: a compatibility form such as `ﬁ` decomposes to `fi`, while an accented `é` becomes `e` plus a combining mark, not a plain `e`. A word matches only when its normalized form is exactly one of the 2048 entries, so normalization does not rescue a misspelled or accented word.
 
 Each word is a slot for 11 bits, nothing else. The list has no notion of rarity, strength, or order of importance. A phrase made of twelve common words is exactly as valid as one made of rare words, because the index is what carries meaning.
 

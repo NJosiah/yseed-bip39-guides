@@ -124,7 +124,7 @@
   <text class="sans chip-s" x="810" y="462">a phrase posted in public; bots watch it</text>
 
   <rect x="52" y="490" width="354" height="64" rx="10" fill="#ffffff" stroke="#d9dce8" stroke-width="1.2"/>
-  <text class="sans chip-t" x="68" y="515">Address poisoning</text>
+  <text class="sans chip-t" x="68" y="515">Operator-controlled wallet</text>
   <text class="sans chip-s" x="68" y="536">they hold the key and wait for a deposit</text>
 
   <rect x="423" y="490" width="354" height="64" rx="10" fill="#ffffff" stroke="#d9dce8" stroke-width="1.2"/>

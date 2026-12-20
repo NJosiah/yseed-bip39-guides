@@ -30,7 +30,7 @@ Each check takes a minute or two and answers a narrower question than "is this t
 
 Open the browser's developer tools, switch to the Network tab, clear the request list, and generate a phrase.
 
-A generator that works locally sends nothing while doing it. The request list stays empty through Generate, Reveal, and Wipe. Then go further: after the page has loaded once, disconnect from the network and reload. A genuinely local tool keeps working.
+A generator that works locally sends nothing while doing it. The request list stays empty through Generate, Reveal, and Wipe. Then go further: after the page has loaded once, disconnect from the network and reload. A page that caches itself, as YSeed's service worker does, keeps working; a local tool with no offline cache fails this step even though its generation never needed the network. The reload shows the tool can run with no server reachable, not that every local tool is offline-ready.
 
 **Proves:** in that session, no request left the tab while your phrase existed on screen.
 
@@ -63,7 +63,7 @@ curl -s https://yseed.app/ | grep -oE 'src="[^"]+"'
 curl -sI https://yseed.app/
 ```
 
-The first command lists every script URL in the page. Every one is same-origin (`/_astro/...`, `/theme.js`, `/page-effects.js`, `/offline.js`). No third-party script, font, or stylesheet appears.
+The first command lists every `src` URL the served HTML references. Every one is same-origin (`/_astro/...`, `/theme.js`, `/page-effects.js`, `/offline.js`), and no third-party host appears in the markup. Stylesheets, fonts, lazy-loaded chunks, and workers do not all show up as `src` attributes, so confirm the full request set in the Network tab from Check 1: every entry there is same-origin, and the CSP below would block a request to another host anyway.
 
 The second prints the response headers. The security-relevant ones:
 
@@ -80,7 +80,7 @@ Compare your output with these lines. A missing header or an extra script is you
 
 Read the policy precisely. A `Content-Security-Policy` of `connect-src 'self'` still permits requests to the same origin. The header narrows what the page can load; it does not prove silence. Check 1 measures silence.
 
-**Proves:** the page loads no third-party code and declares a strict policy.
+**Proves:** the served markup references no third-party asset, the Network tab shows same-origin requests only, and the response declares a strict same-origin policy.
 
 **Doesn't prove:** that the host serves you the same bytes it serves everyone else. Closing that gap means reproducibility: clone the source, build it on your machine, and compare.
 
@@ -197,7 +197,7 @@ One situation overrides all seven passes. If you already pasted a real phrase in
 |---|---|---|---|
 | 1 | Network | DevTools → Network → Generate | no requests during generation; the cached site reopens offline after the first load |
 | 2 | Randomness | `grep -n getRandomValues src/lib/bip39.ts` | refuses to generate without `crypto.getRandomValues`; words via @scure/bip39 |
-| 3 | Served code | `curl -s https://yseed.app/ \| grep -oE 'src="[^"]+"'` and `curl -sI https://yseed.app/` | every script, font, and stylesheet same-origin; `script-src 'self'` CSP |
+| 3 | Served code | `curl -s https://yseed.app/ \| grep -oE 'src="[^"]+"'`, `curl -sI https://yseed.app/`, and the Network tab from Check 1 | every script and asset the page loads is same-origin; `script-src 'self'` CSP |
 | 4 | Wordlist | `curl -sL .../english.txt \| sha256sum` | digest `2f5eed53…24dbda`, asserted in `tests/bip39.test.ts` |
 | 5 | Vectors | `corepack pnpm test` | 24 official English vectors reproduced from entropy |
 | 6 | Storage | `Object.keys(localStorage)` | `yseed-theme` only after a theme toggle; phrase in memory until Wipe |
@@ -237,3 +237,7 @@ Nothing from the phrase. The only stored value is the theme preference; the phra
 - [Anatomy of a minimal open-source BIP39 tool](open-source-bip39-tool-anatomy.md): what a small, refusal-first code surface looks like.
 
 Run the seven checks on whatever generator you were about to use. Start with Check 1: open it, watch the network, and generate one throwaway phrase, never the wallet you plan to keep. If the tool survives all seven, it has earned the phrase. If the phrase protects meaningful funds, keep it out of a browser altogether.
+
+## Corrections and license
+
+These guides are published by YSeed under the MIT license ([LICENSE](LICENSE)). Sentences that are wrong or imprecise get fixed in public: open an issue with a public source, as described in [CONTRIBUTING.md](CONTRIBUTING.md). Security reports go to security@yseed.app, as described in [SECURITY.md](SECURITY.md).
