@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860" role="img" aria-labelledby="bf-title bf-desc">
+  <title id="bf-title">Seed phrase generator with balance: five stages from search to drain</title>
+  <desc id="bf-desc">Five numbered stage cards (search bait, the ask, the performance, capture, drain) connected left to right, six capture variants beneath, and the BIP-39 pipeline of entropy, checksum, and words with no balance field.</desc>
+  <defs>
+    <style>
+      .sans { font-family: "Sora", "Aptos", "Segoe UI", Helvetica, Arial, sans-serif; }
+      .eyebrow { font-size: 11.5px; font-weight: 700; fill: #9c3530; letter-spacing: 0.9px; }
+      .sec { font-size: 12px; font-weight: 700; fill: #555b6c; letter-spacing: 0.7px; }
+      .leg { font-size: 12.5px; fill: #555b6c; }
+      .st-t { font-size: 16px; font-weight: 700; fill: #151722; }
+      .st-b { font-size: 12.5px; fill: #555b6c; }
+      .st-ba { font-size: 12.5px; fill: #8a5d0a; }
+      .st-br { font-size: 12.5px; fill: #9c3530; }
+      .chip-t { font-size: 14px; font-weight: 700; fill: #151722; }
+      .chip-s { font-size: 12px; fill: #555b6c; }
+      .lbl { font-size: 11px; font-weight: 700; fill: #555b6c; letter-spacing: 0.7px; }
+      .val { font-size: 15px; font-weight: 700; fill: #151722; }
+      .sub { font-size: 12px; fill: #555b6c; }
+      .num { font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+    </style>
+  </defs>
+
+  <rect x="16" y="16" width="1168" height="828" rx="16" fill="#ffffff" stroke="#d9dce8" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text class="sans eyebrow" x="52" y="47">SCAM ANATOMY: FUNDED-PHRASE GENERATOR</text>
+  <text class="sans" x="52" y="80" font-size="26" font-weight="700" fill="#151722">Seed phrase generator with balance: five stages from search to drain</text>
+  <text class="sans" x="52" y="104" font-size="14.5" fill="#555b6c">The page sells a wallet that arrives with money already in it. The only thing of value in the room is a phrase you brought yourself.</text>
+
+  <!-- Section A: the funnel -->
+  <text class="sans sec" x="52" y="140">THE FUNNEL: FIVE STAGES</text>
+  <text class="sans leg" x="1148" y="140" text-anchor="end">Input: your phrase, your fee, or both. Output: an emptied wallet.</text>
+
+  <!-- Stage 01: Search bait -->
+  <rect x="52" y="152" width="200" height="216" rx="12" fill="#f6f7fa" stroke="#d9dce8" stroke-width="1.2"/>
+  <rect x="66" y="166" width="32" height="22" rx="6" fill="#151722"/>
+  <text class="sans num" x="82" y="181.5" text-anchor="middle">01</text>
+  <text class="sans st-t" x="66" y="216">Search bait</text>
+  <text class="sans st-b" x="66" y="242">Queries like this one,</text>
+  <text class="sans st-b" x="66" y="260">short videos, chat drops,</text>
+  <text class="sans st-b" x="66" y="278">posts about free money.</text>
+  <text class="sans st-b" x="66" y="296">The page does not have to</text>
+  <text class="sans st-b" x="66" y="314">work. It exists to be</text>
+  <text class="sans st-b" x="66" y="332">found by someone who wants</text>
+  <text class="sans st-b" x="66" y="350">the promise to be true.</text>
+
+  <path d="M257 260 H267" stroke="#7c8299" stroke-width="2" stroke-linecap="round"/>
+  <polygon points="265,253 273,260 265,267" fill="#7c8299"/>
+
+  <!-- Stage 02: The ask -->
+  <rect x="276" y="152" width="200" height="216" rx="12" fill="#f6f7fa" stroke="#d9dce8" stroke-width="1.2"/>
+  <rect x="290" y="166" width="32" height="22" rx="6" fill="#151722"/>
+  <text class="sans num" x="306" y="181.5" text-anchor="middle">02</text>
+  <text class="sans st-t" x="290" y="216">The ask</text>
+  <text class="sans st-b" x="290" y="242">Every version lands on one</text>
+  <text class="sans st-b" x="290" y="260">request: type, paste, or</text>
+  <text class="sans st-b" x="290" y="278">import a recovery phrase.</text>
+  <text class="sans st-b" x="290" y="296">Sometimes the page offers a</text>
+  <text class="sans st-b" x="290" y="314">phrase; sometimes it asks</text>
+  <text class="sans st-b" x="290" y="332">for yours. Either way, a</text>
+  <text class="sans st-b" x="290" y="350">secret crosses the screen.</text>
+
+  <path d="M481 260 H491" stroke="#7c8299" stroke-width="2" stroke-linecap="round"/>
+  <polygon points="489,253 497,260 489,267" fill="#7c8299"/>
+
+  <!-- Stage 03: The performance -->
+  <rect x="500" y="152" width="200" height="216" rx="12" fill="#f6f7fa" stroke="#d9dce8" stroke-width="1.2"/>
+  <rect x="514" y="166" width="32" height="22" rx="6" fill="#151722"/>
+  <text class="sans num" x="530" y="181.5" text-anchor="middle">03</text>
+  <text class="sans st-t" x="514" y="216">The performance</text>
+  <text class="sans st-b" x="514" y="242">A number appears with more</text>
+  <text class="sans st-b" x="514" y="260">zeros than you expected.</text>
+  <text class="sans st-b" x="514" y="278">A progress bar crawls. An</text>
+  <text class="sans st-b" x="514" y="296">extension is suggested or a</text>
+  <text class="sans st-b" x="514" y="314">chat opens to help. The</text>
+  <text class="sans st-b" x="514" y="332">balance is only text drawn</text>
+  <text class="sans st-b" x="514" y="350">by the page.</text>
+
+  <path d="M705 260 H715" stroke="#7c8299" stroke-width="2" stroke-linecap="round"/>
+  <polygon points="713,253 721,260 713,267" fill="#7c8299"/>
+
+  <!-- Stage 04: Capture -->
+  <rect x="724" y="152" width="200" height="216" rx="12" fill="#fbf0d9" stroke="#b07814" stroke-width="1.2"/>
+  <rect x="738" y="166" width="32" height="22" rx="6" fill="#151722"/>
+  <text class="sans num" x="754" y="181.5" text-anchor="middle">04</text>
+  <text class="sans st-t" x="738" y="216">Capture</text>
+  <text class="sans st-ba" x="738" y="242">In the browser version,</text>
+  <text class="sans st-ba" x="738" y="260">the phrase you typed has</text>
+  <text class="sans st-ba" x="738" y="278">already left. The install</text>
+  <text class="sans st-ba" x="738" y="296">leaves a clipboard watcher</text>
+  <text class="sans st-ba" x="738" y="314">or an address swapper on</text>
+  <text class="sans st-ba" x="738" y="332">your machine. The fee</text>
+  <text class="sans st-ba" x="738" y="350">version is paid up front.</text>
+
+  <path d="M929 260 H939" stroke="#7c8299" stroke-width="2" stroke-linecap="round"/>
+  <polygon points="937,253 945,260 937,267" fill="#7c8299"/>
+
+  <!-- Stage 05: Drain -->
+  <rect x="948" y="152" width="200" height="216" rx="12" fill="#fbe5e3" stroke="#b3443c" stroke-width="1.2"/>
+  <rect x="962" y="166" width="32" height="22" rx="6" fill="#151722"/>
+  <text class="sans num" x="978" y="181.5" text-anchor="middle">05</text>
+  <text class="sans st-t" x="962" y="216">Drain</text>
+  <text class="sans st-br" x="962" y="242">Whoever holds the words</text>
+  <text class="sans st-br" x="962" y="260">opens the same wallet in</text>
+  <text class="sans st-br" x="962" y="278">their own app and moves</text>
+  <text class="sans st-br" x="962" y="296">whatever it holds. Nothing</text>
+  <text class="sans st-br" x="962" y="314">on the chain asks for</text>
+  <text class="sans st-br" x="962" y="332">permission. The signature</text>
+  <text class="sans st-br" x="962" y="350">looks like yours.</text>
+
+  <!-- Section B: capture variants -->
+  <text class="sans sec" x="52" y="402">CAPTURE VARIANTS: THE SAME ASK IN SIX COSTUMES</text>
+
+  <rect x="52" y="416" width="354" height="64" rx="10" fill="#ffffff" stroke="#d9dce8" stroke-width="1.2"/>
+  <text class="sans chip-t" x="68" y="441">Operator-owned phrase</text>
+  <text class="sans chip-s" x="68" y="462">a real phrase; the operator keeps a copy</text>
+
+  <rect x="423" y="416" width="354" height="64" rx="10" fill="#ffffff" stroke="#d9dce8" stroke-width="1.2"/>
+  <text class="sans chip-t" x="439" y="441">Fee deposit</text>
+  <text class="sans chip-s" x="439" y="462">gas, verification, or release payment first</text>
+
+  <rect x="794" y="416" width="354" height="64" rx="10" fill="#ffffff" stroke="#d9dce8" stroke-width="1.2"/>
+  <text class="sans chip-t" x="810" y="441">Public honeypot</text>
+  <text class="sans chip-s" x="810" y="462">a phrase posted in public; bots watch it</text>
+
+  <rect x="52" y="490" width="354" height="64" rx="10" fill="#ffffff" stroke="#d9dce8" stroke-width="1.2"/>
+  <text class="sans chip-t" x="68" y="515">Address poisoning</text>
+  <text class="sans chip-s" x="68" y="536">they hold the key and wait for a deposit</text>
+
+  <rect x="423" y="490" width="354" height="64" rx="10" fill="#ffffff" stroke="#d9dce8" stroke-width="1.2"/>
+  <text class="sans chip-t" x="439" y="515">Free-reward lure</text>
+  <text class="sans chip-s" x="439" y="536">a reward that asks for your seed phrase</text>
+
+  <rect x="794" y="490" width="354" height="64" rx="10" fill="#ffffff" stroke="#d9dce8" stroke-width="1.2"/>
+  <text class="sans chip-t" x="810" y="515">Balance-check repo</text>
+  <text class="sans chip-s" x="810" y="536">open-source costume, one-line PowerShell setup</text>
+
+  <!-- Section C: why the balance cannot be real -->
+  <text class="sans sec" x="52" y="588">WHY THE BALANCE CANNOT BE REAL</text>
+
+  <rect x="52" y="600" width="354" height="84" rx="10" fill="#f6f7fa" stroke="#d9dce8" stroke-width="1.2"/>
+  <text class="sans lbl" x="68" y="624">STEP 1: ENTROPY</text>
+  <text class="sans val" x="68" y="649">128 to 256 random bits</text>
+  <text class="sans sub" x="68" y="669">the only secret input</text>
+
+  <path d="M411 634 L418 642 L411 650" fill="none" stroke="#7c8299" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="423" y="600" width="354" height="84" rx="10" fill="#f6f7fa" stroke="#d9dce8" stroke-width="1.2"/>
+  <text class="sans lbl" x="439" y="624">STEP 2: CHECKSUM</text>
+  <text class="sans val" x="439" y="649">first ENT/32 bits of SHA-256</text>
+  <text class="sans sub" x="439" y="669">appended to the entropy</text>
+
+  <path d="M782 634 L789 642 L782 650" fill="none" stroke="#7c8299" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="794" y="600" width="354" height="84" rx="10" fill="#f6f7fa" stroke="#d9dce8" stroke-width="1.2"/>
+  <text class="sans lbl" x="810" y="624">STEP 3: WORDS</text>
+  <text class="sans val" x="810" y="649">12 to 24, 2,048-word list</text>
+  <text class="sans sub" x="810" y="669">each 11-bit group is one word</text>
+
+  <rect x="52" y="698" width="1096" height="44" rx="10" fill="#fbe5e3" stroke="#b3443c" stroke-width="1.2"/>
+  <text class="sans" x="68" y="725" font-size="15" fill="#151722"><tspan font-weight="700" fill="#9c3530">BIP-39 has no balance field.</tspan> A balance is chain history, not a property of the phrase.</text>
+
+  <!-- Footer -->
+  <text class="sans" x="52" y="788" font-size="15" font-weight="600" fill="#151722">The phrase is a key, not a balance.</text>
+  <text class="sans" x="52" y="812" font-size="12.5" fill="#555b6c">Mechanic from the BIP-39 specification; stages and variants from public analyses of funded-phrase scams.</text>
+</svg>

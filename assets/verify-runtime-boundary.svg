@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="rt-title rt-desc">
+  <title id="rt-title">Runtime boundary of a browser BIP39 seed phrase generator</title>
+  <desc id="rt-desc">Entropy from crypto.getRandomValues is mapped locally by @scure/bip39 into 12 to 24 words held in page memory until Wipe. Checks 1 to 6 verify this runtime, Check 7 reads operator records, and device-level limits sit outside any browser.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#625bd2"/>
+    </marker>
+    <style>
+      .sans { font-family: "Sora", "Aptos", "Segoe UI", Helvetica, Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; }
+      .badge { font-size: 11.5px; font-weight: 700; fill: #4942ad; }
+      .h-node { font-size: 17px; font-weight: 700; fill: #151722; }
+      .mono-line { font-size: 12.5px; font-weight: 600; fill: #4942ad; }
+      .cap { font-size: 12.5px; fill: #555b6c; }
+      .cap-strong { font-size: 16px; font-weight: 700; fill: #151722; }
+    </style>
+  </defs>
+
+  <rect x="16" y="16" width="1168" height="688" rx="16" fill="#ffffff" stroke="#d9dce8" stroke-width="1.5"/>
+
+  <text class="sans" x="52" y="66" font-size="26" font-weight="700" fill="#151722">Runtime boundary of a browser BIP39 generator</text>
+  <text class="sans" x="52" y="94" font-size="15" fill="#555b6c">What the seven checks verify inside the tab, and what no page can close</text>
+
+  <rect x="52" y="122" width="1096" height="308" rx="14" fill="#f6f7fa" stroke="#625bd2" stroke-width="1.5"/>
+  <rect x="72" y="108" width="196" height="28" rx="14" fill="#625bd2"/>
+  <text class="sans" x="170" y="126" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0.6">RUNTIME BOUNDARY</text>
+
+  <!-- Flow nodes -->
+  <rect x="76" y="156" width="236" height="140" rx="10" fill="#ffffff" stroke="#d9dce8" stroke-width="1.2"/>
+  <rect x="90" y="170" width="72" height="22" rx="11" fill="#e9e6fa"/>
+  <text class="sans badge" x="126" y="185" text-anchor="middle">Check 2</text>
+  <text class="sans h-node" x="90" y="220">Entropy source</text>
+  <text class="mono mono-line" x="90" y="244">crypto.getRandomValues()</text>
+  <text class="sans cap" x="90" y="266">128 to 256 bits drawn from the</text>
+  <text class="sans cap" x="90" y="284">operating system CSPRNG</text>
+
+  <line x1="316" y1="226" x2="338" y2="226" stroke="#625bd2" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="342" y="156" width="252" height="140" rx="10" fill="#ffffff" stroke="#d9dce8" stroke-width="1.2"/>
+  <rect x="356" y="170" width="96" height="22" rx="11" fill="#e9e6fa"/>
+  <text class="sans badge" x="404" y="185" text-anchor="middle">Checks 4 + 5</text>
+  <text class="sans h-node" x="356" y="220">BIP-39 mapping</text>
+  <text class="mono mono-line" x="356" y="244">@scure/bip39</text>
+  <text class="sans cap" x="356" y="266">SHA-256 checksum, 11-bit chunks,</text>
+  <text class="sans cap" x="356" y="284">2048-word list, 24 test vectors</text>
+
+  <line x1="598" y1="226" x2="620" y2="226" stroke="#625bd2" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="624" y="156" width="228" height="140" rx="10" fill="#ffffff" stroke="#d9dce8" stroke-width="1.2"/>
+  <rect x="638" y="170" width="96" height="22" rx="11" fill="#e9e6fa"/>
+  <text class="sans badge" x="686" y="185" text-anchor="middle">Checks 1 + 6</text>
+  <text class="sans h-node" x="638" y="220">Words on screen</text>
+  <text class="mono mono-line" x="638" y="244">12 / 15 / 18 / 21 / 24</text>
+  <text class="sans cap" x="638" y="266">held in page memory only,</text>
+  <text class="sans cap" x="638" y="284">never written to storage</text>
+
+  <line x1="856" y1="226" x2="878" y2="226" stroke="#625bd2" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="882" y="156" width="244" height="140" rx="10" fill="#ffffff" stroke="#d9dce8" stroke-width="1.2"/>
+  <rect x="896" y="170" width="72" height="22" rx="11" fill="#e9e6fa"/>
+  <text class="sans badge" x="932" y="185" text-anchor="middle">Check 6</text>
+  <text class="sans h-node" x="896" y="220">Storage + wipe</text>
+  <text class="mono mono-line" x="896" y="244">localStorage: yseed-theme</text>
+  <text class="sans cap" x="896" y="266">no cookies, no phrase API;</text>
+  <text class="sans cap" x="896" y="284">Wipe clears every visible surface</text>
+
+  <!-- Boundary checks -->
+  <rect x="76" y="316" width="530" height="96" rx="10" fill="#ffffff" stroke="#d9dce8" stroke-width="1.2"/>
+  <rect x="90" y="330" width="72" height="22" rx="11" fill="#e9e6fa"/>
+  <text class="sans badge" x="126" y="345" text-anchor="middle">Check 1</text>
+  <text class="sans cap-strong" x="174" y="347">Network silence</text>
+  <text class="sans cap" x="92" y="380">No request leaves the tab while the phrase exists on screen.</text>
+  <text class="sans cap" x="92" y="398">After one load, the cached site reopens offline.</text>
+
+  <rect x="624" y="316" width="502" height="96" rx="10" fill="#ffffff" stroke="#d9dce8" stroke-width="1.2"/>
+  <rect x="638" y="330" width="72" height="22" rx="11" fill="#e9e6fa"/>
+  <text class="sans badge" x="674" y="345" text-anchor="middle">Check 3</text>
+  <text class="sans cap-strong" x="722" y="347">Served code equals readable source</text>
+  <text class="sans cap" x="640" y="380">Every script, font, and stylesheet is same-origin under a strict CSP.</text>
+  <text class="sans cap" x="640" y="398">Clone the MIT source and rebuild it locally to compare.</text>
+
+  <!-- Outside the runtime boundary -->
+  <text class="sans" x="52" y="474" font-size="12" font-weight="700" fill="#555b6c" letter-spacing="0.6">OUTSIDE THE RUNTIME BOUNDARY</text>
+  <rect x="52" y="486" width="1096" height="54" rx="10" fill="#ffffff" stroke="#d9dce8" stroke-width="1.2"/>
+  <rect x="68" y="502" width="72" height="22" rx="11" fill="#e9e6fa"/>
+  <text class="sans badge" x="104" y="517" text-anchor="middle">Check 7</text>
+  <text class="sans" x="152" y="519" font-size="14"><tspan font-weight="700" fill="#151722">Operator records:</tspan><tspan fill="#555b6c"> DNSSEC-signed domain (AD:true), DMARC p=reject, security.txt report channel</tspan></text>
+
+  <!-- Device-level limits -->
+  <text class="sans" x="52" y="576" font-size="12" font-weight="700" fill="#bd3e48" letter-spacing="0.6">DEVICE-LEVEL LIMITS NO BROWSER CAN CLOSE</text>
+
+  <rect x="52" y="590" width="246" height="40" rx="20" fill="#f9eced" stroke="#eccdd1" stroke-width="1.2"/>
+  <text class="sans" x="175" y="615" font-size="13" font-weight="600" fill="#a03642" text-anchor="middle">OS compromise or keylogger</text>
+
+  <rect x="312" y="590" width="180" height="40" rx="20" fill="#f9eced" stroke="#eccdd1" stroke-width="1.2"/>
+  <text class="sans" x="402" y="615" font-size="13" font-weight="600" fill="#a03642" text-anchor="middle">malicious extension</text>
+
+  <rect x="506" y="590" width="152" height="40" rx="20" fill="#f9eced" stroke="#eccdd1" stroke-width="1.2"/>
+  <text class="sans" x="582" y="615" font-size="13" font-weight="600" fill="#a03642" text-anchor="middle">screen capture</text>
+
+  <rect x="672" y="590" width="152" height="40" rx="20" fill="#f9eced" stroke="#eccdd1" stroke-width="1.2"/>
+  <text class="sans" x="748" y="615" font-size="13" font-weight="600" fill="#a03642" text-anchor="middle">clipboard sync</text>
+
+  <rect x="838" y="590" width="136" height="40" rx="20" fill="#f9eced" stroke="#eccdd1" stroke-width="1.2"/>
+  <text class="sans" x="906" y="615" font-size="13" font-weight="600" fill="#a03642" text-anchor="middle">weak OS RNG</text>
+
+  <text class="sans" x="52" y="668" font-size="15" font-weight="600" fill="#151722">A verified browser generator narrows trust to your device. It cannot remove trust in the device.</text>
+</svg>

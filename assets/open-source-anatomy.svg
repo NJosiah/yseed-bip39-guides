@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860" role="img" aria-labelledby="oa-title oa-desc">
+  <title id="oa-title">Layers of a minimal open-source BIP39 tool, and the refusals beside them</title>
+  <desc id="oa-desc">Five numbered layer cards (static same-origin build, one BIP-39 library, Web Crypto randomness, memory-only state, wipe) with one checkable item each, a side panel listing seven refusals and the default-deny rule, and a bottom strip with four checkable items of the verification trail.</desc>
+  <defs>
+    <style>
+      .sans { font-family: "Sora", "Aptos", "Segoe UI", Helvetica, Arial, sans-serif; }
+      .eyebrow { font-size: 11.5px; font-weight: 700; fill: #4942ad; letter-spacing: 0.9px; }
+      .sec { font-size: 12px; font-weight: 700; fill: #555b6c; letter-spacing: 0.7px; }
+      .leg { font-size: 12.5px; fill: #555b6c; }
+      .lyr-t { font-size: 15.5px; font-weight: 700; fill: #151722; }
+      .lyr-b { font-size: 12px; fill: #555b6c; }
+      .chip-l { font-size: 10px; font-weight: 700; fill: #1f6b41; letter-spacing: 0.7px; }
+      .chip-t { font-size: 12px; font-weight: 600; fill: #1f6b41; }
+      .rf-t { font-size: 13px; font-weight: 700; fill: #151722; }
+      .rf-s { font-size: 11.5px; fill: #555b6c; }
+      .q-l { font-size: 10px; font-weight: 700; fill: #8a5d0a; letter-spacing: 0.7px; }
+      .q-b { font-size: 11px; fill: #555b6c; }
+      .vt-t { font-size: 13.5px; font-weight: 700; fill: #151722; }
+      .vt-b { font-size: 12px; fill: #555b6c; }
+      .num { font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+    </style>
+  </defs>
+
+  <rect x="16" y="16" width="1168" height="828" rx="16" fill="#ffffff" stroke="#d9dce8" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text class="sans eyebrow" x="52" y="47">TOOL ANATOMY: OPEN-SOURCE BIP39 GENERATOR</text>
+  <text class="sans" x="52" y="80" font-size="26" font-weight="700" fill="#151722">Five layers you can check, and seven things the tool refuses to do</text>
+  <text class="sans" x="52" y="104" font-size="14.5" fill="#555b6c">A minimal generator is not a button count. Each layer has one job, one check, and one thing it keeps out.</text>
+
+  <!-- Section A: the layers -->
+  <text class="sans sec" x="52" y="140">THE FIVE LAYERS: ONE JOB, ONE CHECK EACH</text>
+  <text class="sans leg" x="768" y="140" text-anchor="end">checkable from the public repository</text>
+
+  <!-- Layer 01 -->
+  <rect x="52" y="152" width="716" height="86" rx="12" fill="#f6f7fa" stroke="#d9dce8" stroke-width="1.2"/>
+  <rect x="66" y="164" width="30" height="22" rx="6" fill="#151722"/>
+  <text class="sans num" x="81" y="179.5" text-anchor="middle">01</text>
+  <text class="sans lyr-t" x="108" y="182">Static build, no server</text>
+  <text class="sans lyr-b" x="108" y="202">Every script, font, and stylesheet is served same-origin.</text>
+  <text class="sans lyr-b" x="108" y="219">CSP allows own origin only. Service worker: offline-ready.</text>
+  <rect x="506" y="168" width="254" height="54" rx="8" fill="#e3f4ea" stroke="#2f7d4f" stroke-width="1.2"/>
+  <text class="sans chip-l" x="520" y="187">CHECK</text>
+  <text class="sans chip-t" x="520" y="206">e2e: zero third-party requests</text>
+
+  <!-- Layer 02 -->
+  <rect x="52" y="246" width="716" height="86" rx="12" fill="#f6f7fa" stroke="#d9dce8" stroke-width="1.2"/>
+  <rect x="66" y="258" width="30" height="22" rx="6" fill="#151722"/>
+  <text class="sans num" x="81" y="273.5" text-anchor="middle">02</text>
+  <text class="sans lyr-t" x="108" y="276">One BIP-39 library</text>
+  <text class="sans lyr-b" x="108" y="296">@scure/bip39: one dependency, 14 KB gzip with one wordlist.</text>
+  <text class="sans lyr-b" x="108" y="313">Its audits cover the library, not the page around it.</text>
+  <rect x="506" y="262" width="254" height="54" rx="8" fill="#e3f4ea" stroke="#2f7d4f" stroke-width="1.2"/>
+  <text class="sans chip-l" x="520" y="281">CHECK</text>
+  <text class="sans chip-t" x="520" y="300">import in src/lib/bip39.ts</text>
+
+  <!-- Layer 03 -->
+  <rect x="52" y="340" width="716" height="86" rx="12" fill="#f6f7fa" stroke="#d9dce8" stroke-width="1.2"/>
+  <rect x="66" y="352" width="30" height="22" rx="6" fill="#151722"/>
+  <text class="sans num" x="81" y="367.5" text-anchor="middle">03</text>
+  <text class="sans lyr-t" x="108" y="370">Randomness from Web Crypto</text>
+  <text class="sans lyr-b" x="108" y="390">crypto.getRandomValues() supplies all entropy; no mouse mixing.</text>
+  <text class="sans lyr-b" x="108" y="407">Without Web Crypto the generator throws instead of guessing.</text>
+  <rect x="506" y="356" width="254" height="54" rx="8" fill="#e3f4ea" stroke="#2f7d4f" stroke-width="1.2"/>
+  <text class="sans chip-l" x="520" y="375">CHECK</text>
+  <text class="sans chip-t" x="520" y="394">hasSecureRandom() guard</text>
+
+  <!-- Layer 04 -->
+  <rect x="52" y="434" width="716" height="86" rx="12" fill="#f6f7fa" stroke="#d9dce8" stroke-width="1.2"/>
+  <rect x="66" y="446" width="30" height="22" rx="6" fill="#151722"/>
+  <text class="sans num" x="81" y="461.5" text-anchor="middle">04</text>
+  <text class="sans lyr-t" x="108" y="464">Memory-only phrase state</text>
+  <text class="sans lyr-b" x="108" y="484">The phrase stays in memory: no storage, cookies, or URL.</text>
+  <text class="sans lyr-b" x="108" y="501">Only the visual theme preference is saved, and nothing else.</text>
+  <rect x="506" y="450" width="254" height="54" rx="8" fill="#e3f4ea" stroke="#2f7d4f" stroke-width="1.2"/>
+  <text class="sans chip-l" x="520" y="469">CHECK</text>
+  <text class="sans chip-t" x="520" y="488">e2e: masked phrase, not stored</text>
+
+  <!-- Layer 05 -->
+  <rect x="52" y="528" width="716" height="86" rx="12" fill="#f6f7fa" stroke="#d9dce8" stroke-width="1.2"/>
+  <rect x="66" y="540" width="30" height="22" rx="6" fill="#151722"/>
+  <text class="sans num" x="81" y="555.5" text-anchor="middle">05</text>
+  <text class="sans lyr-t" x="108" y="558">A wipe you can trigger</text>
+  <text class="sans lyr-b" x="108" y="578">Wipe clears the phrase from the page when you are done.</text>
+  <text class="sans lyr-b" x="108" y="595">The copy note warns that the clipboard may sync.</text>
+  <rect x="506" y="544" width="254" height="54" rx="8" fill="#e3f4ea" stroke="#2f7d4f" stroke-width="1.2"/>
+  <text class="sans chip-l" x="520" y="563">CHECK</text>
+  <text class="sans chip-t" x="520" y="582">#copy-note beside Copy</text>
+
+  <!-- Section B: refusals -->
+  <text class="sans sec" x="784" y="140">WHAT IT REFUSES</text>
+
+  <rect x="784" y="152" width="364" height="462" rx="12" fill="#f6f7fa" stroke="#d9dce8" stroke-width="1.2"/>
+  <text class="sans q-l" x="800" y="178">DEFAULT-DENY, STATED PLAINLY</text>
+
+  <rect x="800" y="194" width="4" height="34" rx="2" fill="#b07814"/>
+  <text class="sans rf-t" x="816" y="208">No phrase backend</text>
+  <text class="sans rf-s" x="816" y="225">nothing to send your words to</text>
+
+  <rect x="800" y="238" width="4" height="34" rx="2" fill="#b07814"/>
+  <text class="sans rf-t" x="816" y="252">No phrase persistence</text>
+  <text class="sans rf-s" x="816" y="269">no localStorage, sessionStorage, cookies, URL</text>
+
+  <rect x="800" y="282" width="4" height="34" rx="2" fill="#b07814"/>
+  <text class="sans rf-t" x="816" y="296">No balance lure</text>
+  <text class="sans rf-s" x="816" y="313">no balance lookup, no funded-phrase promise</text>
+
+  <rect x="800" y="326" width="4" height="34" rx="2" fill="#b07814"/>
+  <text class="sans rf-t" x="816" y="340">No recovery-suite creep</text>
+  <text class="sans rf-s" x="816" y="357">no derivation paths, keys, xpubs, address lists</text>
+
+  <rect x="800" y="370" width="4" height="34" rx="2" fill="#b07814"/>
+  <text class="sans rf-t" x="816" y="384">No telemetry</text>
+  <text class="sans rf-s" x="816" y="401">no analytics, no usage beacons</text>
+
+  <rect x="800" y="414" width="4" height="34" rx="2" fill="#b07814"/>
+  <text class="sans rf-t" x="816" y="428">No third-party requests</text>
+  <text class="sans rf-s" x="816" y="445">no external script, font, CDN, or API</text>
+
+  <rect x="800" y="458" width="4" height="34" rx="2" fill="#b07814"/>
+  <text class="sans rf-t" x="816" y="472">No false confidence</text>
+  <text class="sans rf-s" x="816" y="489">validation proves structure only</text>
+
+  <rect x="798" y="520" width="336" height="80" rx="8" fill="#ffffff" stroke="#d9dce8" stroke-width="1.2"/>
+  <text class="sans q-l" x="812" y="540">DEFAULT-DENY RULE</text>
+  <text class="sans q-b" x="812" y="558">If a feature requires storing, transmitting,</text>
+  <text class="sans q-b" x="812" y="574">deriving, or monetizing seed phrase data, it</text>
+  <text class="sans q-b" x="812" y="590">does not belong in the public website.</text>
+
+  <!-- Section C: verification trail -->
+  <text class="sans sec" x="52" y="652">THE VERIFICATION TRAIL: WHAT OPEN SOURCE ADDS</text>
+  <text class="sans leg" x="1148" y="652" text-anchor="end">four items you can verify yourself</text>
+
+  <rect x="52" y="664" width="262" height="84" rx="10" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.2"/>
+  <text class="sans chip-l" x="68" y="684">CHECKABLE</text>
+  <text class="sans vt-t" x="68" y="704">Wordlist hash</text>
+  <text class="sans vt-b" x="68" y="722">SHA-256 equals the reference</text>
+  <text class="sans vt-b" x="68" y="738">english.txt, byte for byte</text>
+
+  <rect x="330" y="664" width="262" height="84" rx="10" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.2"/>
+  <text class="sans chip-l" x="346" y="684">CHECKABLE</text>
+  <text class="sans vt-t" x="346" y="704">24 test vectors</text>
+  <text class="sans vt-b" x="346" y="722">official Trezor vectors,</text>
+  <text class="sans vt-b" x="346" y="738">entropy and mnemonic pairs</text>
+
+  <rect x="608" y="664" width="262" height="84" rx="10" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.2"/>
+  <text class="sans chip-l" x="624" y="684">CHECKABLE</text>
+  <text class="sans vt-t" x="624" y="704">CI on every push to main</text>
+  <text class="sans vt-b" x="624" y="722">frozen install, build, test,</text>
+  <text class="sans vt-b" x="624" y="738">Playwright e2e</text>
+
+  <rect x="886" y="664" width="262" height="84" rx="10" fill="#ffffff" stroke="#2f7d4f" stroke-width="1.2"/>
+  <text class="sans chip-l" x="902" y="684">CHECKABLE</text>
+  <text class="sans vt-t" x="902" y="704">MIT public repo</text>
+  <text class="sans vt-b" x="902" y="722">source, tests, issue tracker,</text>
+  <text class="sans vt-b" x="902" y="738">security@ mailbox</text>
+
+  <!-- Footer -->
+  <text class="sans" x="52" y="788" font-size="15" font-weight="600" fill="#151722">Open source is the start of the check, not the end of it.</text>
+  <text class="sans" x="52" y="812" font-size="12.5" fill="#555b6c">Layers and refusals from the YSeed trust manifesto, methodology, and security pages; library facts from the @scure/bip39 README.</text>
+</svg>

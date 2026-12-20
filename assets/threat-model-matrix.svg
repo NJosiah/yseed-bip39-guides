@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-labelledby="tm-title tm-desc">
+  <title id="tm-title">Seed phrase threat matrix: what each of the four generation methods closes</title>
+  <desc id="tm-desc">Seven threats scored Closed, Reduced, or Open across browser generator, offline browser ceremony, air-gapped ceremony, and hardware wallet.</desc>
+  <defs>
+    <style>
+      .sans { font-family: "Sora", "Aptos", "Segoe UI", Helvetica, Arial, sans-serif; }
+      .sec { font-size: 12px; font-weight: 700; fill: #555b6c; letter-spacing: 0.7px; }
+      .row-t { font-size: 15px; font-weight: 700; fill: #151722; }
+      .row-s { font-size: 12px; fill: #555b6c; }
+      .col-t { font-size: 15px; font-weight: 700; fill: #ffffff; }
+      .col-s { font-size: 11.5px; fill: #b9bdd0; }
+      .score { font-size: 14px; font-weight: 700; }
+      .leg { font-size: 12.5px; fill: #555b6c; }
+    </style>
+  </defs>
+
+  <rect x="16" y="16" width="1168" height="818" rx="16" fill="#ffffff" stroke="#d9dce8" stroke-width="1.5"/>
+
+  <text class="sans" x="52" y="60" font-size="26" font-weight="700" fill="#151722">Seed phrase threat matrix: what each of the four methods closes</text>
+  <text class="sans" x="52" y="88" font-size="15" fill="#555b6c">Seven ways a phrase gets captured; four ways to generate it. Each cell is the residual risk that method leaves open.</text>
+
+  <!-- Header -->
+  <rect x="52" y="112" width="292" height="56" rx="10" fill="#f6f7fa" stroke="#d9dce8" stroke-width="1.2"/>
+  <text class="sans sec" x="68" y="145">THREAT: WHAT CAN GO WRONG</text>
+
+  <rect x="356" y="112" width="188" height="56" rx="10" fill="#151722"/>
+  <text class="sans col-t" x="450" y="137" text-anchor="middle">Browser generator</text>
+  <text class="sans col-s" x="450" y="154" text-anchor="middle">online</text>
+
+  <rect x="556" y="112" width="188" height="56" rx="10" fill="#151722"/>
+  <text class="sans col-t" x="650" y="137" text-anchor="middle">Offline browser</text>
+  <text class="sans col-s" x="650" y="154" text-anchor="middle">ceremony</text>
+
+  <rect x="756" y="112" width="188" height="56" rx="10" fill="#151722"/>
+  <text class="sans col-t" x="850" y="137" text-anchor="middle">Air-gapped</text>
+  <text class="sans col-s" x="850" y="154" text-anchor="middle">ceremony</text>
+
+  <rect x="956" y="112" width="188" height="56" rx="10" fill="#151722"/>
+  <text class="sans col-t" x="1050" y="137" text-anchor="middle">Hardware wallet</text>
+  <text class="sans col-s" x="1050" y="154" text-anchor="middle">dedicated device</text>
+
+  <!-- Row 1: Malicious browser extension -->
+  <rect x="52" y="182" width="292" height="62" rx="10" fill="#f6f7fa" stroke="#d9dce8" stroke-width="1.2"/>
+  <text class="sans row-t" x="68" y="208">Malicious browser extension</text>
+  <text class="sans row-s" x="68" y="228">reads the page, storage, or clipboard</text>
+  <rect x="356" y="186" width="188" height="54" rx="10" fill="#fbe5e3" stroke="#b3443c" stroke-width="1.2"/>
+  <text class="sans score" x="450" y="218" text-anchor="middle" fill="#9c3530">Open</text>
+  <rect x="556" y="186" width="188" height="54" rx="10" fill="#fbe5e3" stroke="#b3443c" stroke-width="1.2"/>
+  <text class="sans score" x="650" y="218" text-anchor="middle" fill="#9c3530">Open</text>
+  <rect x="756" y="186" width="188" height="54" rx="10" fill="#fbe5e3" stroke="#b3443c" stroke-width="1.2"/>
+  <text class="sans score" x="850" y="218" text-anchor="middle" fill="#9c3530">Open</text>
+  <rect x="956" y="186" width="188" height="54" rx="10" fill="#e3f4ea" stroke="#2f7d4f" stroke-width="1.2"/>
+  <text class="sans score" x="1050" y="218" text-anchor="middle" fill="#1f6b41">Closed</text>
+
+  <!-- Row 2: Screen capture, camera, sharing -->
+  <rect x="52" y="252" width="292" height="62" rx="10" fill="#f6f7fa" stroke="#d9dce8" stroke-width="1.2"/>
+  <text class="sans row-t" x="68" y="278">Screen capture, camera, sharing</text>
+  <text class="sans row-s" x="68" y="298">photos, recordings, shared screens</text>
+  <rect x="356" y="256" width="188" height="54" rx="10" fill="#fbe5e3" stroke="#b3443c" stroke-width="1.2"/>
+  <text class="sans score" x="450" y="288" text-anchor="middle" fill="#9c3530">Open</text>
+  <rect x="556" y="256" width="188" height="54" rx="10" fill="#fbf0d9" stroke="#b07814" stroke-width="1.2"/>
+  <text class="sans score" x="650" y="288" text-anchor="middle" fill="#8a5d0a">Reduced</text>
+  <rect x="756" y="256" width="188" height="54" rx="10" fill="#fbf0d9" stroke="#b07814" stroke-width="1.2"/>
+  <text class="sans score" x="850" y="288" text-anchor="middle" fill="#8a5d0a">Reduced</text>
+  <rect x="956" y="256" width="188" height="54" rx="10" fill="#fbf0d9" stroke="#b07814" stroke-width="1.2"/>
+  <text class="sans score" x="1050" y="288" text-anchor="middle" fill="#8a5d0a">Reduced</text>
+
+  <!-- Row 3: Clipboard logging or sync -->
+  <rect x="52" y="322" width="292" height="62" rx="10" fill="#f6f7fa" stroke="#d9dce8" stroke-width="1.2"/>
+  <text class="sans row-t" x="68" y="348">Clipboard logging or sync</text>
+  <text class="sans row-s" x="68" y="368">copy and paste leaves a trail</text>
+  <rect x="356" y="326" width="188" height="54" rx="10" fill="#fbe5e3" stroke="#b3443c" stroke-width="1.2"/>
+  <text class="sans score" x="450" y="358" text-anchor="middle" fill="#9c3530">Open</text>
+  <rect x="556" y="326" width="188" height="54" rx="10" fill="#fbf0d9" stroke="#b07814" stroke-width="1.2"/>
+  <text class="sans score" x="650" y="358" text-anchor="middle" fill="#8a5d0a">Reduced</text>
+  <rect x="756" y="326" width="188" height="54" rx="10" fill="#fbf0d9" stroke="#b07814" stroke-width="1.2"/>
+  <text class="sans score" x="850" y="358" text-anchor="middle" fill="#8a5d0a">Reduced</text>
+  <rect x="956" y="326" width="188" height="54" rx="10" fill="#e3f4ea" stroke="#2f7d4f" stroke-width="1.2"/>
+  <text class="sans score" x="1050" y="358" text-anchor="middle" fill="#1f6b41">Closed</text>
+
+  <!-- Row 4: Compromised operating system -->
+  <rect x="52" y="392" width="292" height="62" rx="10" fill="#f6f7fa" stroke="#d9dce8" stroke-width="1.2"/>
+  <text class="sans row-t" x="68" y="418">Compromised operating system</text>
+  <text class="sans row-s" x="68" y="438">keylogger, malware, remote access</text>
+  <rect x="356" y="396" width="188" height="54" rx="10" fill="#fbe5e3" stroke="#b3443c" stroke-width="1.2"/>
+  <text class="sans score" x="450" y="428" text-anchor="middle" fill="#9c3530">Open</text>
+  <rect x="556" y="396" width="188" height="54" rx="10" fill="#fbe5e3" stroke="#b3443c" stroke-width="1.2"/>
+  <text class="sans score" x="650" y="428" text-anchor="middle" fill="#9c3530">Open</text>
+  <rect x="756" y="396" width="188" height="54" rx="10" fill="#fbf0d9" stroke="#b07814" stroke-width="1.2"/>
+  <text class="sans score" x="850" y="428" text-anchor="middle" fill="#8a5d0a">Reduced</text>
+  <rect x="956" y="396" width="188" height="54" rx="10" fill="#fbf0d9" stroke="#b07814" stroke-width="1.2"/>
+  <text class="sans score" x="1050" y="428" text-anchor="middle" fill="#8a5d0a">Reduced</text>
+
+  <!-- Row 5: Fake or wrong website -->
+  <rect x="52" y="462" width="292" height="62" rx="10" fill="#f6f7fa" stroke="#d9dce8" stroke-width="1.2"/>
+  <text class="sans row-t" x="68" y="488">Fake or wrong website</text>
+  <text class="sans row-s" x="68" y="508">hostile page serves bad code</text>
+  <rect x="356" y="466" width="188" height="54" rx="10" fill="#fbe5e3" stroke="#b3443c" stroke-width="1.2"/>
+  <text class="sans score" x="450" y="498" text-anchor="middle" fill="#9c3530">Open</text>
+  <rect x="556" y="466" width="188" height="54" rx="10" fill="#fbe5e3" stroke="#b3443c" stroke-width="1.2"/>
+  <text class="sans score" x="650" y="498" text-anchor="middle" fill="#9c3530">Open</text>
+  <rect x="756" y="466" width="188" height="54" rx="10" fill="#fbe5e3" stroke="#b3443c" stroke-width="1.2"/>
+  <text class="sans score" x="850" y="498" text-anchor="middle" fill="#9c3530">Open</text>
+  <rect x="956" y="466" width="188" height="54" rx="10" fill="#e3f4ea" stroke="#2f7d4f" stroke-width="1.2"/>
+  <text class="sans score" x="1050" y="498" text-anchor="middle" fill="#1f6b41">Closed</text>
+
+  <!-- Row 6: Weak randomness -->
+  <rect x="52" y="532" width="292" height="62" rx="10" fill="#f6f7fa" stroke="#d9dce8" stroke-width="1.2"/>
+  <text class="sans row-t" x="68" y="558">Weak randomness</text>
+  <text class="sans row-s" x="68" y="578">predictable or biased entropy</text>
+  <rect x="356" y="536" width="188" height="54" rx="10" fill="#fbf0d9" stroke="#b07814" stroke-width="1.2"/>
+  <text class="sans score" x="450" y="568" text-anchor="middle" fill="#8a5d0a">Reduced</text>
+  <rect x="556" y="536" width="188" height="54" rx="10" fill="#fbf0d9" stroke="#b07814" stroke-width="1.2"/>
+  <text class="sans score" x="650" y="568" text-anchor="middle" fill="#8a5d0a">Reduced</text>
+  <rect x="756" y="536" width="188" height="54" rx="10" fill="#fbf0d9" stroke="#b07814" stroke-width="1.2"/>
+  <text class="sans score" x="850" y="568" text-anchor="middle" fill="#8a5d0a">Reduced</text>
+  <rect x="956" y="536" width="188" height="54" rx="10" fill="#fbf0d9" stroke="#b07814" stroke-width="1.2"/>
+  <text class="sans score" x="1050" y="568" text-anchor="middle" fill="#8a5d0a">Reduced</text>
+
+  <!-- Row 7: Bad backup -->
+  <rect x="52" y="602" width="292" height="62" rx="10" fill="#f6f7fa" stroke="#d9dce8" stroke-width="1.2"/>
+  <text class="sans row-t" x="68" y="628">Bad backup</text>
+  <text class="sans row-s" x="68" y="648">loss, cloud photo, unclear copy</text>
+  <rect x="356" y="606" width="188" height="54" rx="10" fill="#fbe5e3" stroke="#b3443c" stroke-width="1.2"/>
+  <text class="sans score" x="450" y="638" text-anchor="middle" fill="#9c3530">Open</text>
+  <rect x="556" y="606" width="188" height="54" rx="10" fill="#fbf0d9" stroke="#b07814" stroke-width="1.2"/>
+  <text class="sans score" x="650" y="638" text-anchor="middle" fill="#8a5d0a">Reduced</text>
+  <rect x="756" y="606" width="188" height="54" rx="10" fill="#fbf0d9" stroke="#b07814" stroke-width="1.2"/>
+  <text class="sans score" x="850" y="638" text-anchor="middle" fill="#8a5d0a">Reduced</text>
+  <rect x="956" y="606" width="188" height="54" rx="10" fill="#fbe5e3" stroke="#b3443c" stroke-width="1.2"/>
+  <text class="sans score" x="1050" y="638" text-anchor="middle" fill="#9c3530">Open</text>
+
+  <!-- Legend -->
+  <rect x="52" y="692" width="196" height="32" rx="16" fill="#e3f4ea" stroke="#2f7d4f" stroke-width="1.2"/>
+  <text class="sans leg" x="68" y="713"><tspan font-weight="700" fill="#1f6b41">Closed</tspan> removes the path</text>
+
+  <rect x="260" y="692" width="316" height="32" rx="16" fill="#fbf0d9" stroke="#b07814" stroke-width="1.2"/>
+  <text class="sans leg" x="276" y="713"><tspan font-weight="700" fill="#8a5d0a">Reduced</tspan> narrows the path, path still exists</text>
+
+  <rect x="588" y="692" width="200" height="32" rx="16" fill="#fbe5e3" stroke="#b3443c" stroke-width="1.2"/>
+  <text class="sans leg" x="604" y="713"><tspan font-weight="700" fill="#9c3530">Open</tspan> adds no protection</text>
+
+  <!-- Footer -->
+  <text class="sans" x="52" y="764" font-size="15" font-weight="600" fill="#151722">A generation method is only as strong as the threats it closes.</text>
+  <text class="sans" x="52" y="788" font-size="12.5" fill="#555b6c">Scored by what each method does by design or by a standard step in its own checklist. No method closes every row.</text>
+</svg>
